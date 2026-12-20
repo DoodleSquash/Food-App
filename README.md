@@ -55,22 +55,30 @@ cd ../admin && npm install
 ```
 
 ### **3. Set Up Environment Variables**
-Create a `.env` file in the `backend` directory:
+Copy `.env.example` to `.env` in the **project root** (only one `.env` file is needed):
 ```env
 MONGODB_URI=your_mongodb_connection_string
-STRIPE_SECRET_KEY=your_stripe_secret_key
 JWT_SECRET=your_jwt_secret_token
 FRONTEND_URL=http://localhost:5173
+BACKEND_URL=http://localhost:4000
+STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key_here
 ```
-*(Optional for local dev)* Create `.env` in `frontend/` and `admin/` with `VITE_BACKEND_URL=http://localhost:4000` (defaults to `http://localhost:4000`).
 > [!TIP]
-> **Stripe Testing:** Use test card `4242 4242 4242 4242` with any future expiry date and CVC `123`.
+> **Stripe Testing:** Replace `STRIPE_SECRET_KEY` with a valid Stripe key in `.env` (test card `4242 4242 4242 4242`, any future expiry, CVC `123`).
 
 ### **4. Start Local Development**
 Run the following commands in separate terminals to start each service:
 * **Backend Server:** `cd backend && npm run server`
 * **Frontend App:** `cd frontend && npm run dev`
-* **Admin Dashboard:** `cd admin && npm run dev`
+* **Admin Dashboard:** `cd admin && npm run dev` *(opens at `/admin/`)*
+
+### **5. Deploy to Vercel (Single Project)**
+The root `vercel.json` uses Vercel Services (Beta) to deploy all three apps under one project:
+- `/` → User Platform (`frontend`)
+- `/admin` → Admin Dashboard (`admin`)
+- `/api` & `/images` → Express API & static food images (`backend`)
+
+Set `MONGODB_URI`, `JWT_SECRET`, `FRONTEND_URL`, `BACKEND_URL`, and `STRIPE_SECRET_KEY` in the Vercel project's **Environment Variables**.
 
 ---
 
