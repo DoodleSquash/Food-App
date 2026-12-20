@@ -1,6 +1,6 @@
 # 🍅 **Tomato – Food Delivery App**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-000000?style=flat&logo=render&logoColor=white)](https://food-app-frontend-4yt4.onrender.com/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-000000?style=flat&logo=vercel&logoColor=white)](https://food-app-seven-henna-27.vercel.app/)
 ![React](https://img.shields.io/badge/React_19-20232A?style=flat&logo=react&logoColor=61DAFB)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white)
@@ -36,8 +36,8 @@ Tomato is a full-stack food delivery application designed to provide a seamless 
 
 The application is deployed and accessible online:
 
-- **User Platform:** [View Live](https://food-app-frontend-4yt4.onrender.com/)
-- **Administrative Dashboard:** [View Live](https://food-app-admin-2t72.onrender.com/)
+- **User Platform:** [View Live](https://food-app-seven-henna-27.vercel.app/)
+- **Administrative Dashboard:** [View Live](https://food-app-seven-henna-27.vercel.app/admin)
 
 ---
 
