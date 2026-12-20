@@ -9,14 +9,13 @@ const MyOrders = () => {
     const [data, setData] = useState([]);
 
     const fetchOrders = async () => {
-        // try {
-            const response = await axios.post(url + "/api/order/userorders", {}, {headers: { token },});
-            setData(response.data.data);
-            console.log(response.data.data); 
-        // } catch (error) {
-        //     console.error("Error fetching orders:", error);
-        //     setData([]); // Set data to an empty array in case of an error
-        // }
+        try {
+            const response = await axios.post(url + "/api/order/userorders", {}, { headers: { token } });
+            setData(response.data.data || []);
+        } catch (error) {
+            console.error("Error fetching orders:", error);
+            setData([]);
+        }
     };
 
     useEffect(() => {

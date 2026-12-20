@@ -70,7 +70,6 @@ useEffect(() => {
                           <option value="Out for delivery">Out for delivery</option>
                           <option value="Delivered">Delivered</option>
                         </select>
-                        \
                     </div>
                 ))}
             </div>

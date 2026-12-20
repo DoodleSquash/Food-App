@@ -14,7 +14,7 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "sk_test_dummy_key_ch
 //placing user oredr for frontend
 const placeOrder=async(req,res)=>{
 
-    const frontend_url= "https://food-app-frontend-4yt4.onrender.com"
+    const frontend_url = process.env.FRONTEND_URL || req.headers.origin || "http://localhost:5173";
 
 
     try{
@@ -115,10 +115,8 @@ const listOrders = async (req,res)=>{
         res.json({success:true,data:orders})
 
     }catch(error){
-        const orders = await orderModel.find({});
-        res.json({success:true,data:orders})
-
-        
+        console.log(error);
+        res.json({success:false,message:"Error"})
     }
 
 } 

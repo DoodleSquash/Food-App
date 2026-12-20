@@ -7,7 +7,7 @@ export const StoreContext = createContext(null);
 
 const StoreContextProvider = (props) => {
     const [cartItems,setCartItems] = useState({})
-    const url="https://food-app-backend-k41i.onrender.com"
+    const url = (import.meta.env.VITE_BACKEND_URL || "http://localhost:4000").replace(/\/+$/, "");
     const [token,setToken] = useState("")
     const [food_list,setFoodList] = useState([])
 
@@ -33,8 +33,6 @@ const StoreContextProvider = (props) => {
     }
 
     const getTotalCartAmount = () => {
-        console.log(cartItems);
-    
         let totalAmount = 0;
         for (const items in cartItems) {
             if (cartItems[items] > 0) {
@@ -47,14 +45,24 @@ const StoreContextProvider = (props) => {
         return totalAmount;
     };
 
-     const fetchFoodList=async()=>{
-        const response=await axios.get(url+"/api/food/list");
-        setFoodList(response.data.data); 
+     const fetchFoodList = async () => {
+        try {
+            const response = await axios.get(url + "/api/food/list");
+            setFoodList(response.data.data || []);
+        } catch (error) {
+            console.error("Failed to fetch food list:", error);
+            setFoodList([]);
+        }
      }
 
-     const loadCartData=async(token)=>{
-        const response=await axios.post(url+"/api/cart/get",{},{headers:{token}});
-        setCartItems(response.data.cartData || {});
+     const loadCartData = async (token) => {
+        try {
+            const response = await axios.post(url + "/api/cart/get", {}, { headers: { token } });
+            setCartItems(response.data.cartData || {});
+        } catch (error) {
+            console.error("Failed to load cart data:", error);
+            setCartItems({});
+        }
      }
 
    useEffect(()=>{

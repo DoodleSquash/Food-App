@@ -9,33 +9,42 @@ import cartRouter from './routes/cartRoute.js';
 import dotenv from 'dotenv';
 dotenv.config();
 
-// console.log("Stripe Secret Key from .env:", process.env.STRIPE_SECRET_KEY);
+// app config
+const app = express();
+const port = process.env.PORT || 4000;
 
-//appconfig
-const app=express();
-const port=process.env.PORT || 4000;
-
-//middleware
+// middleware
 app.use(cors());
 app.use(express.json());
 
-//db connection
-connectDB();
-
-//api endpoints
-app.use("/api/food",foodRouter)
-app.use("/images",express.static("uploads"))
-app.use("/api/user",userRouter)
-app.use("/api/cart",cartRouter)
-app.use("/api/order",orderRouter)
-
-app.get("/",(req,res)=>{
-    res.send("API WORKInG");
-})
-
-
-
-app.listen(port,'0.0.0.0',()=>{
-    console.log(`Server is running on port${port}`);
+// Ensure MongoDB is connected before handling API routes (works for serverless & local dev)
+app.use("/api", async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        console.error("Database connection error:", error.message);
+        res.status(500).json({ success: false, message: "Database connection failed" });
+    }
 });
 
+// api endpoints
+app.use("/api/food", foodRouter);
+if (!process.env.VERCEL) {
+    app.use("/images", express.static("public/images"));
+}
+app.use("/api/user", userRouter);
+app.use("/api/cart", cartRouter);
+app.use("/api/order", orderRouter);
+
+app.get("/", (req, res) => {
+    res.send("API WORKING");
+});
+
+export default app;
+
+if (!process.env.VERCEL) {
+    app.listen(port, '0.0.0.0', () => {
+        console.log(`Server is running on port ${port}`);
+    });
+}
