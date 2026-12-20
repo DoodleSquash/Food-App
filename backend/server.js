@@ -1,3 +1,6 @@
+import path from 'path';
+import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
 import express from 'express';
 import cors from 'cors';
 import { connectDB } from "./config/db.js";
@@ -6,8 +9,11 @@ import userRouter from './routes/userRoute.js';
 import orderRouter from './routes/orderRoute.js';
 import cartRouter from './routes/cartRoute.js';
 
-import dotenv from 'dotenv';
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Load the single root .env file in local dev (Vercel injects env vars directly)
+dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 // app config
 const app = express();
