@@ -42,14 +42,17 @@ const PlaceOrder = () => {
       items:orderItems,
       amount:getTotalCartAmount()+2,
     }
-    let response= await axios.post(url+"/api/order/place",orderData,{headers:{token}})
-    if(response.data.success){
-      const {session_url}=response.data;
-      window.location.replace(session_url);
+    try {
+      let response = await axios.post(url + "/api/order/place", orderData, { headers: { token } });
+      if (response.data.success) {
+        const { session_url } = response.data;
+        window.location.replace(session_url);
+      } else {
+        alert(response.data.message || "Order failed");
+      }
+    } catch (error) {
+      alert(error.response?.data?.message || "Order failed");
     }
-    else{
-      alert("error")
-  }
 }
 const navigate = useNavigate();
 
