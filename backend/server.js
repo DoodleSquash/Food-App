@@ -37,7 +37,7 @@ app.use("/api", async (req, res, next) => {
 // api endpoints
 app.use("/api/food", foodRouter);
 if (!process.env.VERCEL) {
-    app.use("/images", express.static("public/images"));
+    app.use("/images", express.static(path.resolve(__dirname, "../frontend/public/images")));
 }
 app.use("/api/user", userRouter);
 app.use("/api/cart", cartRouter);

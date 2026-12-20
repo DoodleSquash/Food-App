@@ -1,5 +1,11 @@
 import foodModel from "../models/foodModel.js";
 import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const imagesDir = path.resolve(__dirname, "../../frontend/public/images");
 
 // add food item
 const addFood = async (req, res) => {
@@ -52,7 +58,7 @@ const removeFood = async (req, res) => {
             !food.image.startsWith("data:") &&
             !food.image.startsWith("http")
         ) {
-            fs.unlink(`public/images/${food.image}`, () => {});
+            fs.unlink(path.join(imagesDir, food.image), () => {});
         }
         await foodModel.findByIdAndDelete(req.body.id);
         res.json({ success: true, message: "Food removed successfully" });
