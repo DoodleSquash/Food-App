@@ -45,8 +45,8 @@ The application is deployed and accessible online:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/DoodleSquash/tomato.git
-cd tomato
+git clone https://github.com/DoodleSquash/Food-App.git
+cd Food-App
 
 # 2. Install dependencies
 cd frontend && npm install
@@ -60,7 +60,9 @@ Create a `.env` file in the `backend` directory:
 MONGODB_URI=your_mongodb_connection_string
 STRIPE_SECRET_KEY=your_stripe_secret_key
 JWT_SECRET=your_jwt_secret_token
+FRONTEND_URL=http://localhost:5173
 ```
+*(Optional for local dev)* Create `.env` in `frontend/` and `admin/` with `VITE_BACKEND_URL=http://localhost:4000` (defaults to `http://localhost:4000`).
 > [!TIP]
 > **Stripe Testing:** Use test card `4242 4242 4242 4242` with any future expiry date and CVC `123`.
 
