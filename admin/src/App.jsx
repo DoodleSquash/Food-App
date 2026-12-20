@@ -4,29 +4,29 @@ import Navbar from './components/Navbar/Navbar'
 import Add from './pages/Add/Add.jsx'
 import List from './pages/List/List.jsx'
 import Orders from './pages/Orders/Orders.jsx'
-import {Route, Routes} from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 
 const App = () => {
-
-  const url = (import.meta.env.VITE_BACKEND_URL || "http://localhost:4000").replace(/\/+$/, "");
+  const url = (import.meta.env.VITE_BACKEND_URL ?? (import.meta.env.PROD ? "" : "http://localhost:4000")).replace(/\/+$/, "");
 
   return (
     <div>
       <ToastContainer />
       <Navbar />
       <hr />
-   <div className="app-content">
-    <Sidebar />
-    <Routes>
-      <Route path="/add" element={<Add url={url} />} />
-      <Route path="/list" element={<List url={url}/>} />
-      <Route path="/orders" element={<Orders url={url}/>} />
-    </Routes>
-   </div>
-   </div>
+      <div className="app-content">
+        <Sidebar />
+        <Routes>
+          <Route path="/" element={<Navigate to="/add" replace />} />
+          <Route path="/add" element={<Add url={url} />} />
+          <Route path="/list" element={<List url={url} />} />
+          <Route path="/orders" element={<Orders url={url} />} />
+        </Routes>
+      </div>
+    </div>
   )
 }
 
